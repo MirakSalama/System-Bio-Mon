@@ -1,0 +1,50 @@
+# CI: type-checks the Rust/Tauri app (vendored amd-adlx + locked deps),
+# and sanity-checks the Node daemon and Python bridge.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  rust:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app/src-tauri
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust (stable)
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri
+
+      - name: cargo check (locked)
+        run: cargo check --locked
+
+  daemon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: daemon/package-lock.json
+
+      - name: Install daemon dependencies
+        run: npm ci
+        working-directory: daemon
+
+      - name: Syntax-check daemon and bridge
+        run: |
+          node --check daemon/index.js
+          python3 -m py_compile daemon/bridge/amd_bridge.py
