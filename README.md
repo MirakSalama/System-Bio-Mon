@@ -2,6 +2,8 @@
 
 # System Bio Mon
 
+[![CI on main](https://github.com/MirakSalama/System-Bio-Mon/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MirakSalama/System-Bio-Mon/actions/workflows/ci.yml?query=branch%3Amain)
+
 Keep your PC’s vitals in view while you play, render, or run a model. Pin a compact, click-through overlay over your work, open the dashboard to investigate a spike, or scan a QR code to follow the same readings from your phone.
 
 ## Install on Windows
